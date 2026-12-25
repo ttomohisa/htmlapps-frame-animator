@@ -496,7 +496,11 @@ async function exerciseMobile(browser, baseUrl) {
   const errors = [];
   watchNetwork(page, external, errors);
   await page.goto(baseUrl, { waitUntil: 'load' });
-  assert((await page.locator('#versionBadge').textContent())?.trim() === `v${appVersion}`, 'Standalone UI version mismatch');
+  assert(await page.locator('header #versionBadge, header .version-badge').count() === 0, 'Version must not consume header space');
+  const footer = page.locator('[data-bk-footer] .footer-meta > span:first-child');
+  assert((await footer.textContent())?.trim() === `v${appVersion}`, 'Standalone footer version mismatch');
+  assert((await page.locator('[data-bk-about] #buildVersion').textContent())?.trim() === appVersion, 'About version mismatch');
+  assert((await page.locator('[data-bk-info]').getAttribute('data-version')) === appVersion, 'Embedded build identity version mismatch');
   assert(await page.evaluate(expected => JSON.parse(document.querySelector('#app-config').textContent).version === expected, appVersion), 'Embedded standalone app-config version mismatch');
   await loadFiles(page, [
     filePayload('mobile-1.png', 80, 120, 11),
