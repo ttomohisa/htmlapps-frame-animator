@@ -1,0 +1,25 @@
+{
+  "license": "MIT License",
+  "licenseHeading": "MIT License",
+  "copyright": "Copyright (c) 2026 ttomohisa",
+  "repository": "",
+  "includeNotices": true,
+  "bundled": [
+    {
+      "name": "@jsquash/webp 1.5.0",
+      "file": "licenses/bundled/-jsquash-webp-LICENSE.txt",
+      "sha256": "71ffca13cb850eaabb7a42c1f0445c6f236a8376e0af58d2efe7718fa2c9a29a"
+    },
+    {
+      "name": "@jsquash/webp 1.5.0 · codec/LICENSE.codec.md",
+      "file": "licenses/bundled/-jsquash-webp-codec-LICENSE.codec.md",
+      "sha256": "5fc4a917a185fc4ff0411ee2b8febb48031f83286beade2a1e3602df71e784a3"
+    }
+  ],
+  "sources": [
+    {
+      "component": "@jsquash/webp 1.5.0",
+      "sha256": "b543cb1fc17e99c31e992a71d70da570d1bc1871ce3a88440df067e5b2e6ee9e"
+    }
+  ]
+}
