@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.7 - 2026-12-26
+## [1.0.7] - 2026-12-26
 
 - Frame selection now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
 
