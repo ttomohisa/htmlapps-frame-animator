@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.8] - 2026-12-27
+
+- Heading levels now follow the structure of the workspace for easier navigation.
+
 ## [1.0.7] - 2026-12-26
 
 - Frame selection now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
