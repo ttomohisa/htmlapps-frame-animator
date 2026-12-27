@@ -633,3 +633,7 @@ Direct `file://` opening of the standalone build is required.
 ## v1.0.7 — Interaction requirements
 
 Frame selection now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
+
+## v1.0.8 — Interaction requirements
+
+Heading levels now follow the structure of the workspace for easier navigation.

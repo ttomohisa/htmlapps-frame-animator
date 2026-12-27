@@ -44,7 +44,7 @@
     .local-badge svg{width:15px;height:15px}
     .panel{margin-bottom:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);overflow:hidden}
     .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
-    .panel-head h3{margin:0;font-size:17px;letter-spacing:-.015em}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+    .panel-head h2{margin:0;font-size:17px;letter-spacing:-.015em}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
     .panel-body{padding:18px}
     .drop-zone{display:grid;place-items:center;min-height:214px;padding:28px 18px;border:1.5px dashed var(--line-strong);border-radius:14px;background:var(--surface-muted);text-align:center;transition:min-height .18s ease,padding .18s ease,border-color .15s ease,background .15s ease}
     .drop-zone.is-dragging{border-color:var(--accent);background:var(--accent-soft)}
@@ -68,7 +68,7 @@
     .stat strong{display:block;font-size:15px}.stat span{display:block;color:var(--muted);font-size:10px}
     .summary-actions{display:flex;gap:8px;flex-wrap:wrap}
     .empty-state{display:grid;place-items:center;min-height:180px;padding:30px 18px;text-align:center;border:1px dashed var(--line);border-radius:12px}
-    .empty-state h4{margin:0 0 5px;font-size:15px}.empty-state p{margin:0;color:var(--muted);font-size:12px}
+    .empty-state h3{margin:0 0 5px;font-size:15px}.empty-state p{margin:0;color:var(--muted);font-size:12px}
     .frame-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
     .frame-card{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden;transition:border-color .14s ease,box-shadow .14s ease,opacity .14s ease}
     .frame-card.is-dragging{position:fixed;z-index:70;opacity:.98;border-color:var(--accent);box-shadow:0 20px 44px rgba(10,30,22,.28);cursor:grabbing;pointer-events:none;transform:scale(1.025);transform-origin:center;will-change:left,top} .frame-drag-placeholder{min-width:0;border:2px dashed var(--accent);border-radius:13px;background:var(--accent-soft)}
@@ -167,7 +167,7 @@
     /* The mobile save actions live beside Create; desktop keeps Save in the result card. */
     .mobile-save-button{display:none}
     .import-report{margin-top:14px;padding:12px;border:1px solid #ead18e;border-radius:11px;background:var(--warning-soft)}
-    .import-report h4{margin:0 0 5px;color:#674400;font-size:13px}.import-report p{margin:0;color:#674400;font-size:11px}
+    .import-report h3{margin:0 0 5px;color:#674400;font-size:13px}.import-report p{margin:0;color:#674400;font-size:11px}
     .failure-list{margin:9px 0 0;padding-left:18px;color:#674400;font-size:11px}.failure-list li+li{margin-top:3px}
     .next-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:15px 18px;background:var(--surface-muted)}
     .next-panel strong{display:block;font-size:13px}.next-panel span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
@@ -239,7 +239,7 @@
     .gif-dither-help{margin:-8px 2px 0;color:var(--muted);font-size:11px}
     @media(min-width:641px){.frame-tools>summary,.timing-disclosure>summary,.timing-extras>summary{display:none}}
     @media(max-width:640px){
-      .panel-head{padding:11px 13px}.panel-head h3{font-size:15px}
+      .panel-head{padding:11px 13px}.panel-head h2{font-size:15px}
       #mobilePageFrames .panel-head p{display:none}
       .summary-bar{gap:7px;margin-bottom:9px}
       .stats{width:100%;gap:6px}.stats .stat{flex:1 1 0;min-width:0;padding:5px 7px}
@@ -419,7 +419,7 @@
     <section class="panel" id="addImagesPanel" aria-labelledby="addHeading">
       <div class="panel-head">
         <div>
-          <h3 id="addHeading" data-i18n="addHeading">画像を追加</h3>
+          <h2 id="addHeading" data-i18n="addHeading">画像を追加</h2>
           <p data-i18n="addNote">複数選択・ドラッグ＆ドロップ・クリップボード画像の貼り付けに対応しています。</p>
         </div>
       </div>
@@ -465,7 +465,7 @@
     <div id="mobilePageFrames" data-mobile-page="frames" role="tabpanel" aria-labelledby="mobileTabFrames"><section class="panel" aria-labelledby="framesHeading">
       <div class="panel-head">
         <div>
-          <h3 id="framesHeading" data-i18n="framesHeading">フレーム</h3>
+          <h2 id="framesHeading" data-i18n="framesHeading">フレーム</h2>
           <p data-i18n="framesNote">画像の順番と表示時間を調整します。</p>
         </div>
         <button class="button mobile-frame-add" id="quickAddButton" type="button" data-i18n-aria-label="addMore" hidden>
@@ -545,7 +545,7 @@
 
         <div class="empty-state" id="emptyState">
           <div>
-            <h4 data-i18n="emptyTitle">まだ画像がありません</h4>
+            <h3 data-i18n="emptyTitle">まだ画像がありません</h3>
             <p data-i18n="emptyBody">画像を追加すると、ここにサムネイル一覧が表示されます。</p>
           </div>
         </div>
@@ -556,7 +556,7 @@
     <div id="mobilePagePreview" data-mobile-page="preview" role="tabpanel" aria-labelledby="mobileTabPreview"><section class="panel" aria-labelledby="previewHeading">
       <div class="panel-head">
         <div>
-          <h3 id="previewHeading" data-i18n="previewHeading">アニメーションプレビュー</h3>
+          <h2 id="previewHeading" data-i18n="previewHeading">アニメーションプレビュー</h2>
         </div>
       </div>
       <div class="panel-body">
@@ -675,7 +675,7 @@
     <section class="panel" id="gifExportPanel" role="tabpanel" aria-labelledby="exportGifTab">
       <div class="panel-head">
         <div>
-          <h3 id="gifHeading" data-i18n="gifHeading">Animated GIFを書き出す</h3>
+          <h2 id="gifHeading" data-i18n="gifHeading">Animated GIFを書き出す</h2>
           <p data-i18n="gifHeadingNote">設定したサイズと表示時間でGIFを作成します。</p>
         </div>
       </div>
@@ -738,7 +738,7 @@
     <section class="panel" id="webpExportPanel" role="tabpanel" aria-labelledby="exportWebpTab" hidden>
       <div class="panel-head">
         <div>
-          <h3 id="webpHeading" data-i18n="webpHeading">Animated WebPを書き出す</h3>
+          <h2 id="webpHeading" data-i18n="webpHeading">Animated WebPを書き出す</h2>
           <p data-i18n="webpHeadingNote">品質や圧縮方法を調整してWebPを作成します。</p>
         </div>
       </div>
@@ -3390,7 +3390,7 @@
       function renderFailures() {
         importReport.replaceChildren();
         if (!state.failures.length) { importReport.hidden = true; return; }
-        const title = document.createElement('h4');
+        const title = document.createElement('h3');
         title.textContent = t('reportTitle');
         const summary = document.createElement('p');
         summary.textContent = t('importPartial', { added: state.importAddedCount, failed: state.failures.length });
