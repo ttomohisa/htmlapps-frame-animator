@@ -399,10 +399,26 @@ async function exerciseTimingAndSafeImports(browser, baseUrl) {
   const page = await context.newPage(); const external = [], errors = [];
   watchNetwork(page, external, errors);
   await page.goto(baseUrl, { waitUntil: 'load' });
+  const orders = async () => (await page.locator('#playbackOrder option').allTextContents()).join('/');
+  assert(await orders() === '順方向/逆方向/往復', 'Japanese playback order labels');
   assert(await page.locator('#languageButton').getAttribute('title') === '英語に切り替え', 'Japanese tooltip must describe the destination');
   await page.locator('#languageButton').click();
+  assert(await orders() === 'Forward/Reverse/Ping-pong', 'English playback order labels');
   assert(await page.locator('#languageButton').getAttribute('title') === 'Switch to Japanese', 'English tooltip must describe the destination');
   assert(await page.locator('[data-speed="2"]').isDisabled(), 'Speed action must be disabled without frames');
+  const accept = await page.locator('#fileFallbackInput').getAttribute('accept');
+  assert(accept && accept === await page.locator('#fileInput').getAttribute('accept'), 'Both pickers must filter supported types');
+  // Observe transitions even when a small image finishes encoding before the next Playwright command.
+  const pickerStates = await page.evaluateHandle(() => {
+    const controls = ['fileInput', 'chooseButton', 'fileFallbackInput', 'fileFallbackButton'].map(id => document.getElementById(id));
+    const states = [];
+    new MutationObserver(() => {
+      const phase = !document.querySelector('#cancelGifButton').hidden ? 'gif'
+        : !document.querySelector('#cancelWebpButton').hidden ? 'webp' : controls[0].disabled ? 'import' : 'ready';
+      states.push({ phase, consistent: controls.every(control => control.disabled === (phase !== 'ready')) });
+    }).observe(controls[0], { attributes: true, attributeFilter: ['disabled'] });
+    return states;
+  });
   await loadFiles(page, [filePayload('speed-a.png', 64, 48, 71),
     { name: 'animation.png', mimeType: 'image/png', buffer: createApng() },
     filePayload('speed-b.png', 64, 48, 72), filePayload('speed-c.png', 64, 48, 73)]);
@@ -412,6 +428,26 @@ async function exerciseTimingAndSafeImports(browser, baseUrl) {
   assert((await page.locator('#importReport p').textContent()).includes('Added 3'), 'Partial import report must show the real accepted count');
   assert(await page.locator('#exportGifTab').isEnabled() && await page.locator('#exportWebpTab').isEnabled(), 'Both format tabs must be enabled immediately after import');
   const timings = () => page.locator('.frame-duration-input').evaluateAll(inputs => inputs.map(input => Number(input.value)));
+  const first = page.locator('.frame-duration-input').first();
+  const note = page.locator('.frame-duration-note').first();
+  await first.fill('200');
+  await first.blur();
+  assert(await page.locator('#appToastAction').isVisible(), 'Timing edit must offer Undo');
+  await page.locator('#languageButton').click();
+  assert(await page.locator('#appToast.show').count() === 0 && await page.locator('#appToastAction').isHidden(),
+    'Switching language must dismiss the old toast and remove its Undo action from keyboard navigation');
+  await first.fill('');
+  await first.blur();
+  assert(await first.inputValue() === '200' && (await note.innerText()).includes('直前'), 'Empty duration must restore the previous value');
+  await page.locator('#undoButton').click();
+  assert(await first.inputValue() === '500', 'Blank input must leave history intact across a language switch');
+  await page.locator('#languageButton').click();
+  assert(await page.locator('#appToast.show').count() === 0, 'Plain status toast must also close on language change');
+  for (const [raw, adjusted] of [['5', '20'], ['99999', '10000'], ['205', '210']]) {
+    await first.fill(raw);
+    await first.blur();
+    assert(await first.inputValue() === adjusted && (await note.innerText()).includes('10 ms steps'), 'Explain correction for ' + raw);
+  }
   const expected = [50, 130, 500];
   for (const [index, value] of [100, 250, 1000].entries()) await setNumber(page.locator('.frame-duration-input').nth(index), value);
   await page.locator('[data-speed="2"]').click();
@@ -437,6 +473,16 @@ async function exerciseTimingAndSafeImports(browser, baseUrl) {
   const webpPath = join(assetsDir, 'rc-scaled.webp'); await webpDownload.saveAs(webpPath);
   const webp = readFileSync(webpPath);
   assert(JSON.stringify(parseWebP(webp).durations) === JSON.stringify(expected), 'WebP saved delays must equal edited frame timings');
+  const states = await pickerStates.jsonValue();
+  assert(states.every(state => state.consistent) && ['import', 'gif', 'webp', 'ready'].every(phase => states.some(state => state.phase === phase)),
+    'Both pickers must follow import and encoding busy states: ' + JSON.stringify(states));
+  await first.fill('');
+  await first.blur();
+  await page.locator('#globalDurationInput').fill('');
+  await page.locator('#applyDurationButton').click();
+  assert(await page.locator('#timingError').isVisible() && JSON.stringify(await timings()) === JSON.stringify(expected),
+    'Empty durations must not change the sequence');
+  assert(await page.locator('#saveWebpButton').isEnabled(), 'Empty duration must preserve valid output');
   await loadFiles(page, [{ name: 'renamed.png', mimeType: 'image/png', buffer: webp }]);
   await page.waitForFunction(() => !document.querySelector('#fileInput').disabled);
   assert(await page.locator('.frame-card').count() === 3, 'Renamed animated WebP must be rejected');
@@ -502,7 +548,7 @@ async function exerciseMobile(browser, baseUrl) {
   assert((await page.locator('[data-bk-about] #buildVersion').textContent())?.trim() === appVersion, 'About version mismatch');
   assert((await page.locator('[data-bk-info]').getAttribute('data-version')) === appVersion, 'Embedded build identity version mismatch');
   assert(await page.evaluate(expected => JSON.parse(document.querySelector('#app-config').textContent).version === expected, appVersion), 'Embedded standalone app-config version mismatch');
-  await loadFiles(page, [
+  await page.locator('#fileFallbackInput').setInputFiles([
     filePayload('mobile-1.png', 80, 120, 11),
     filePayload('mobile-2.png', 120, 80, 12),
     filePayload('mobile-3.png', 96, 96, 13)
@@ -540,10 +586,28 @@ async function exerciseMobile(browser, baseUrl) {
   assert(await visible(page.locator('#mobilePageFrames')), 'Frames mobile page should be visible initially');
   assert(!(await visible(page.locator('#mobilePagePreview'))), 'Preview mobile page should be hidden initially');
 
+  const dropImages = selector => page.locator(selector).evaluate((target, bytes) => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([new Uint8Array(bytes)], 'dropped.png', { type: 'image/png' }));
+    transfer.items.add(new File([], 'empty.png', { type: 'image/png' }));
+    for (const type of ['dragenter', 'dragover', 'drop']) {
+      const event = new DragEvent(type, { dataTransfer: transfer, bubbles: true, cancelable: true });
+      target.dispatchEvent(event);
+      if (!event.defaultPrevented) throw new Error('File drag could navigate away on ' + type);
+    }
+    return document.querySelector('#fileInput').disabled;
+  }, Array.from(createPng(32, 24, 45)));
+  assert(await dropImages('.frame-card:first-child .thumb-wrap'), 'Drop on a thumbnail should import more images');
+  await waitFrames(page, 4);
+  assert(await page.locator('#addImagesPanel').isHidden(), 'Phone drop should not restore the entry panel');
+  assert(await page.locator('#importReport').isVisible() && (await page.locator('#importReport').innerText()).includes('empty.png'),
+    'Mixed drops should show the rejected file on Frames');
   await page.locator('#mobileTabPreview').click();
+  assert(!(await dropImages('#mobilePagePreview')), 'Preview must not start an import');
   assert(await visible(page.locator('#mobilePagePreview')), 'Preview mobile page did not activate');
   assert(await page.locator('#mobileTabPreview').getAttribute('aria-selected') === 'true', 'Preview tab did not get selected state');
   await page.locator('#mobileTabExport').click();
+  assert(!(await dropImages('#mobilePageExport')), 'Export must not start an import');
   assert(await visible(page.locator('#mobilePageExport')), 'Export tab did not activate');
   assert(!(await visible(page.locator('#mobilePagePreview'))), 'Previous mobile page remains visible after switching to export');
   await page.locator('#mobileTabPreview').click();
@@ -589,15 +653,17 @@ async function exerciseClipboardPaste(browser, baseUrl) {
 
   const png = createPng(48, 32, 19);
   const bytes = Array.from(png);
-  await page.evaluate(payload => {
+  const pasteImage = () => page.evaluate(payload => {
     const data = new Uint8Array(payload);
     const file = new File([data], 'clipboard-source.png', { type: 'image/png', lastModified: Date.now() });
     const transfer = new DataTransfer();
     transfer.items.add(file);
     const event = new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true, cancelable: true });
     document.dispatchEvent(event);
+    return event.defaultPrevented;
   }, bytes);
 
+  assert(await pasteImage(), 'Desktop must accept clipboard images');
   await waitFrames(page, 1);
   const name = (await page.locator('.frame-name').first().textContent()) || '';
   assert(/^clipboard-\d{14}-1\.png$/.test(name), `Clipboard import filename was not normalized: ${name}`);
@@ -606,6 +672,15 @@ async function exerciseClipboardPaste(browser, baseUrl) {
   await input.fill('clipboard.gif');
   await input.blur();
   assert(await input.inputValue() === 'clipboard', 'GIF filename extension sanitization did not strip .gif');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const tab of ['Preview', 'Export']) {
+    await page.locator('#mobileTab' + tab).click();
+    assert(!(await pasteImage()), 'Clipboard import should be inactive on ' + tab);
+  }
+  await page.locator('#mobileTabFrames').click();
+  assert(await pasteImage(), 'Frames must still accept clipboard images after import');
+  await waitFrames(page, 2);
 
   assert(external.length === 0, `External runtime requests detected during clipboard test: ${external.join(', ')}`);
   assert(errors.length === 0, `Clipboard page errors: ${errors.join(' | ')}`);
