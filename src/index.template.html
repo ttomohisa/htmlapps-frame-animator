@@ -26,7 +26,7 @@
     button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 55%,transparent);outline-offset:2px}
     .app-header{position:sticky;z-index:30;top:0;min-height:var(--header-height);padding-top:env(safe-area-inset-top);border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px) saturate(1.2)}
     .header-inner{width:min(1180px,100%);min-height:var(--header-height);margin:0 auto;padding:10px clamp(14px,2.8vw,30px);display:flex;align-items:center;gap:14px}
-    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
     .brand-mark{display:block;width:38px;height:38px;flex:0 0 auto;border-radius:11px;overflow:hidden;box-shadow:var(--shadow-sm)}
     .brand-mark img{width:100%;height:100%;display:block}
     .brand-copy{min-width:0}.brand-name{margin:0;font-size:17px;line-height:1.2;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -59,7 +59,7 @@
     .button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-weight:720;font-size:13px;transition:border-color .15s ease,background .15s ease,transform .05s ease}
     .button:hover:not(:disabled){border-color:var(--line-strong);background:var(--surface-hover)}.button:active:not(:disabled){transform:translateY(1px)}
     .button.primary{border-color:var(--accent);background:var(--accent);color:#fff}.button.primary:hover:not(:disabled){border-color:var(--accent-hover);background:var(--accent-hover)}
-    .button.danger{color:var(--danger)}.button:disabled{opacity:.44;cursor:not-allowed}.button svg{width:17px;height:17px}
+    .button.danger{color:var(--danger)}.button:disabled,.file-fallback-button:disabled{opacity:.44;cursor:not-allowed}.button svg{width:17px;height:17px}
     .file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .limits{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;justify-content:center}
     .limit-chip{padding:5px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:11px}
@@ -70,14 +70,14 @@
     .empty-state{display:grid;place-items:center;min-height:180px;padding:30px 18px;text-align:center;border:1px dashed var(--line);border-radius:12px}
     .empty-state h3{margin:0 0 5px;font-size:15px}.empty-state p{margin:0;color:var(--muted);font-size:12px}
     .frame-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .frame-card{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden;transition:border-color .14s ease,box-shadow .14s ease,opacity .14s ease}
+    .frame-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden;transition:border-color .14s ease,box-shadow .14s ease,opacity .14s ease}
     .frame-card.is-dragging{position:fixed;z-index:70;opacity:.98;border-color:var(--accent);box-shadow:0 20px 44px rgba(10,30,22,.28);cursor:grabbing;pointer-events:none;transform:scale(1.025);transform-origin:center;will-change:left,top} .frame-drag-placeholder{min-width:0;border:2px dashed var(--accent);border-radius:13px;background:var(--accent-soft)}
-    .thumb-wrap{position:relative;aspect-ratio:4/3;background:linear-gradient(45deg,#e9e9e5 25%,transparent 25%) 0 0/16px 16px,linear-gradient(-45deg,#e9e9e5 25%,transparent 25%) 0 8px/16px 16px,linear-gradient(45deg,transparent 75%,#e9e9e5 75%) 8px -8px/16px 16px,linear-gradient(-45deg,transparent 75%,#e9e9e5 75%) -8px 0/16px 16px,#f7f7f4}
+    .thumb-wrap{position:relative;width:100%;min-height:0;aspect-ratio:4/3;background:linear-gradient(45deg,#e9e9e5 25%,transparent 25%) 0 0/16px 16px,linear-gradient(-45deg,#e9e9e5 25%,transparent 25%) 0 8px/16px 16px,linear-gradient(45deg,transparent 75%,#e9e9e5 75%) 8px -8px/16px 16px,linear-gradient(-45deg,transparent 75%,#e9e9e5 75%) -8px 0/16px 16px,#f7f7f4}
     .thumb-wrap img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
     .frame-number{position:absolute;left:8px;top:8px;padding:3px 7px;border-radius:999px;background:rgba(20,24,21,.78);color:#fff;font-size:10px;font-weight:800;backdrop-filter:blur(5px)}
     .frame-info{padding:11px 12px}.frame-name{margin:0 0 6px;font-size:12px;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .frame-meta{margin:0;color:var(--muted);font-size:10px;line-height:1.55}
-    .frame-actions{display:flex;border-top:1px solid var(--line);background:var(--surface-muted)}
+    .frame-actions{display:flex;margin-top:auto;border-top:1px solid var(--line);background:var(--surface-muted)}
     .frame-action{display:grid;place-items:center;flex:1 1 0;min-width:0;height:38px;padding:0;border:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
     .frame-action:last-child{border-right:0}.frame-action:hover:not(:disabled){background:var(--surface-hover);color:var(--text)}
     .frame-action:disabled{opacity:.34;cursor:not-allowed}.frame-action svg{width:16px;height:16px;pointer-events:none}
@@ -98,6 +98,8 @@
     .frame-duration{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
     .frame-duration-label{color:var(--muted);font-size:10px;font-weight:700}
     .frame-duration .duration-control{justify-self:end;width:min(100%,112px)}
+    .frame-duration-note{margin:6px 0 0;color:var(--warning);font-size:11px}
+    .frame-duration-note:empty{margin:0}
     .preview-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:16px}
     .preview-stage{position:relative;display:grid;place-items:center;min-height:360px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#1b1d1c;padding:16px}
     .preview-canvas-wrap{display:grid;place-items:center;max-width:100%;max-height:520px;overflow:hidden;background-color:#fff;background-image:linear-gradient(45deg,#d8dad6 25%,transparent 25%),linear-gradient(-45deg,#d8dad6 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d8dad6 75%),linear-gradient(-45deg,transparent 75%,#d8dad6 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
@@ -186,9 +188,12 @@
     .dialog-body p,.dialog-body li{color:var(--muted);font-size:12px}.dialog-body ul,.dialog-body ol{padding-left:20px}
     .dialog-actions{display:flex;justify-content:flex-end;gap:8px;padding:13px 16px calc(13px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
     .confirm-message{margin:0;color:var(--muted);white-space:pre-line}
-    .app-toast{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:12px;max-width:min(420px,calc(100vw - 36px));padding:10px 12px 10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-md);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
-    .app-toast.show{opacity:1;transform:translateY(0);pointer-events:auto}.app-toast[data-tone="success"]{border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}.app-toast[data-tone="warning"]{border-color:#c58a24}
-    .app-toast-message{min-width:0;flex:1 1 auto;font-size:13px;line-height:1.45}.app-toast-action{flex:0 0 auto;min-height:34px;padding:5px 8px;border:0;border-radius:8px;background:transparent;color:var(--accent);font-size:12px;font-weight:800;cursor:pointer}.app-toast-action[hidden]{display:none}
+    /* Keep the live region in the sticky header, clear of cards, Save and the phone tabs. */
+    .app-toast{display:flex;align-items:center;gap:8px;margin-left:auto;max-width:min(420px,54%);min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm);pointer-events:none}
+    .app-toast:not(.show){position:absolute;clip-path:inset(50%);width:0;height:0;min-height:0;padding:0;border:0}
+    .app-toast.show .app-toast-action{pointer-events:auto}
+    .app-toast[data-tone="success"]{border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}.app-toast[data-tone="warning"]{border-color:#c58a24}
+    .app-toast-message{min-width:0;flex:1 1 auto;font-size:12px;line-height:1.35;overflow-wrap:anywhere}.app-toast-action{flex:0 0 auto;min-height:34px;padding:5px 8px;border:0;border-radius:8px;background:transparent;color:var(--accent);font-size:12px;font-weight:800;cursor:pointer}.app-toast-action[hidden]{display:none}
     .mobile-workflow-nav{display:none}
     .mobile-frame-add{display:none}
     @media(max-width:900px){.frame-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -201,8 +206,10 @@
       .page-intro{display:block}.local-badge{display:none}.panel-body{padding:13px}.drop-zone{min-height:190px;padding:22px 14px}
       /* After the first import, Frames becomes the first phone content. */
       .page-intro[hidden],#addImagesPanel[hidden]{display:none!important}
-      .mobile-frame-add:not([hidden]){display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;min-height:40px;padding:7px 10px;font-size:11px}
+      .mobile-frame-add:not([hidden]){display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:7px 10px;font-size:11px}
       .mobile-frame-add svg{width:15px;height:15px}
+      #mobilePageFrames.is-dragging>.panel{outline:2px dashed var(--accent);outline-offset:3px}
+      #mobilePageFrames .import-report{margin:0 0 12px}
       /* Signal Screen mobile action bar: edge-to-edge, blurred surface and clear primary action. */
       .mobile-workflow-nav{position:fixed;inset:auto 0 0;z-index:50;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-top:1px solid var(--line);background:rgba(245,245,242,.95);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
       .mobile-workflow-nav[hidden]{display:none}
@@ -211,8 +218,19 @@
       .mobile-workflow-tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
       .mobile-workflow-tab:hover:not([aria-selected="true"]){background:var(--surface-muted);border-color:var(--line-strong)}
       [data-mobile-page]{scroll-margin-top:calc(var(--header-height) + 12px + env(safe-area-inset-top))}
-      .button,.sort-select,.output-select,.size-input,.duration-control,.duration-input,.segment-button,.background-color,.timing-preset{min-height:44px}
-      .frame-action{height:44px}.language-button,.header-icon-button{min-width:44px;min-height:44px}
+      .button,.file-fallback-button,.sort-select,.output-select,.size-input,.duration-control,.duration-input,.segment-button,.background-color,.timing-preset{min-height:44px}
+      .language-button,.header-icon-button,.dialog-close,.app-toast-action{min-width:44px;min-height:44px}
+      .dialog-close svg{width:20px;height:20px}
+      .frame-card{container-type:inline-size}
+      .frame-actions{flex-wrap:wrap}
+      .frame-action{min-width:44px;height:44px}
+      .frame-action.danger{margin-left:8px;border-left:1px solid var(--line)}
+      /* Five 44px targets plus the gap before Delete need 228px. */
+      @container (width < 228px){
+        .frame-action{flex-basis:33%}
+        .frame-action[data-action="next"]{border-right:0}
+        .frame-action[data-action="duplicate"],.frame-action.danger{border-top:1px solid var(--line)}
+      }
       .frame-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.summary-bar{align-items:flex-start}.summary-actions{width:100%}.summary-actions .button{flex:1 1 auto}.summary-actions .sort-select{flex:1 1 150px;max-width:none}
       .drop-zone.is-compact>div{flex-wrap:wrap}.drop-zone.is-compact .drop-title{flex:1 1 auto;min-width:130px;white-space:normal}.drop-zone.is-compact #chooseButton{margin-left:0}
       .timing-toolbar{grid-template-columns:1fr}.timing-controls{justify-content:flex-start}.preview-layout{grid-template-columns:1fr}.preview-stage{min-height:260px;padding:10px}.preview-canvas-wrap,.preview-canvas{max-height:48vh}
@@ -224,7 +242,13 @@
       .gif-create-row.has-result .mobile-save-button{font-size:13px;padding-inline:9px}
       .next-panel{grid-template-columns:1fr}.future-button{width:100%}.build-grid{grid-template-columns:1fr}
       dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:16px}.dialog-shell{max-height:calc(100dvh - 16px)}.dialog-head{position:sticky;top:0;background:var(--surface);z-index:1}
-      .dialog-body{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.app-toast{right:10px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}
+      .dialog-body{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+      .brand{display:grid;grid-template-columns:auto minmax(0,1fr)}
+      .brand-copy,.app-toast{grid-area:1/2}
+      .brand-copy:has(+.app-toast.show){opacity:0}
+      .app-toast{position:relative;margin:0;max-width:none;min-height:46px;gap:4px;padding:0 6px}
+      .app-toast-message{line-height:1.2}
+      .app-toast-action{padding:0 4px}
     }
     @media(max-width:360px){.header-inner{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.brand-mark{width:34px;height:34px}.brand-name{font-size:15px}.brand-meta{display:none}.frame-grid{grid-template-columns:1fr}.gif-option-grid{grid-template-columns:1fr}.mobile-workflow-nav{gap:5px}.mobile-workflow-tab{gap:4px;padding:8px 4px;font-size:11px}.mobile-workflow-tab svg{width:16px;height:16px}.preview-transport{grid-template-columns:repeat(4,minmax(44px,1fr))}}
 
@@ -244,20 +268,21 @@
       .summary-bar{gap:7px;margin-bottom:9px}
       .stats{width:100%;gap:6px}.stats .stat{flex:1 1 0;min-width:0;padding:5px 7px}
       .stats .stat strong{font-size:13px}.stats .stat:last-child{display:none}
-      .frame-tools{width:100%}.frame-tools>summary{padding:7px 2px;min-height:36px}
+      .frame-tools{width:100%}.frame-tools>summary{padding:11px 2px;min-height:44px}
       .frame-tools .summary-actions{padding-top:7px}
       /* Align Frames and Preview through the same mobile page scroll target. */
       #mobilePageFrames{min-height:calc(100dvh - var(--header-height) + 24px)}
       /* One rounded outer border for the disclosure and its expanded controls. */
       .timing-disclosure{margin-bottom:10px;border:1px solid var(--line);border-radius:11px;background:var(--surface-muted);overflow:hidden}
-      .timing-disclosure>summary{min-height:42px;padding:11px 12px;border:0;border-radius:0;background:transparent}
+      .timing-disclosure>summary{min-height:44px;padding:11px 12px;border:0;border-radius:0;background:transparent}
       .timing-disclosure[open]>summary{border-bottom:1px solid var(--line)}
       .timing-toolbar{gap:8px;padding:10px 12px;margin:0;border:0;border-radius:0;background:transparent}
       .timing-copy{display:none}
       .timing-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
       .timing-mode-field,.timing-mode-field .output-select,.timing-controls .duration-control{width:100%;min-width:0}
-      .timing-controls .duration-apply{grid-column:1/-1;min-height:40px}
-      .timing-extras>summary{padding:7px 2px;min-height:34px}
+      .timing-mode-field .output-select{min-height:44px}
+      .timing-controls .duration-apply{grid-column:1/-1}
+      .timing-extras>summary{padding:11px 2px;min-height:44px}
       .timing-extras-content{padding-top:7px;gap:7px}
       .timing-presets{display:none}
       .timing-extras .timing-speed{flex:1 1 100%}
@@ -265,6 +290,7 @@
       .frame-grid{gap:8px}.thumb-wrap{aspect-ratio:1/1}
       .frame-info{padding:8px}.frame-name{margin-bottom:4px}
       .frame-meta{font-size:9px}.frame-duration{gap:4px}
+      .frame-duration .duration-unit{padding-inline:2px 5px}
       .preview-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
       .preview-side{display:contents}
       .preview-stage{order:0;min-height:220px;padding:8px}
@@ -381,7 +407,6 @@
     @media(max-width:820px){[data-bk-footer]{display:none!important}}
     [data-bk-panel="help"] .dialog-body,[data-bk-panel="help"] .help-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
     [data-bk-panel="help"] [data-bk-about] pre{tab-size:2}
-    @media(max-width:820px){.local-badge,.local-processing-badge,.app-overview .privacy-chip,#localBadge,[data-i18n=localBadge]{display:none!important}}
   </style>
 </head>
 <body>
@@ -392,6 +417,10 @@
         <div class="brand-copy">
           <h1 class="brand-name"><span id="brandName">Frame Animator</span></h1>
           <p class="brand-meta" data-i18n="brandMeta">複数画像からGIF / WebPを作成</p>
+        </div>
+        <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true">
+          <span class="app-toast-message" id="appToastMessage"></span>
+          <button class="app-toast-action" id="appToastAction" type="button" hidden></button>
         </div>
       </div>
       <div class="header-actions" data-bk-actions>
@@ -435,7 +464,9 @@
             <p class="drop-title" data-i18n="dropTitle">JPEG / PNG / WebPをここにドロップ</p>
             <p class="drop-note" data-i18n="dropNote">または端末から画像を選択します</p>
             <button class="button primary" id="chooseButton" type="button" data-i18n="chooseImages">画像を選択</button>
-            <input class="file-input" id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden><button class="file-fallback-button" id="fileFallbackButton" type="button" data-i18n="fileFallback">ファイルから選択</button><input class="file-input" id="fileFallbackInput" type="file" multiple hidden>
+            <input class="file-input" id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+            <button class="file-fallback-button" id="fileFallbackButton" type="button" data-i18n="fileFallback">ファイルから選択</button>
+            <input class="file-input" id="fileFallbackInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
             <div class="limits" aria-label="Input limits">
               <span class="limit-chip" data-i18n="limitFrames">最大200枚</span>
               <span class="limit-chip" data-i18n="limitFile">1枚50 MiBまで</span>
@@ -620,9 +651,9 @@
                 <label class="output-field">
                   <span class="output-label" data-i18n="playbackOrderLabel">再生順</span>
                   <select class="output-select" id="playbackOrder">
-                    <option value="forward" data-i18n="playbackForward">Forward</option>
-                    <option value="reverse" data-i18n="playbackReverse">Reverse</option>
-                    <option value="pingpong" data-i18n="playbackPingpong">Ping-pong</option>
+                    <option value="forward" data-i18n="playbackForward">順方向</option>
+                    <option value="reverse" data-i18n="playbackReverse">逆方向</option>
+                    <option value="pingpong" data-i18n="playbackPingpong">往復</option>
                   </select>
                 </label>
                 <label class="output-field">
@@ -838,14 +869,16 @@
       <div class="dialog-body">
         <h3 data-i18n="helpHowTitle">基本操作</h3>
         <ol>
-          <li data-i18n="helpHow1">JPEG・PNG・静止WebPを複数選択、画面へドロップ、またはクリップボードから画像を貼り付けます。</li>
-          <li data-i18n="helpHow2">順番を整え、各カードの表示時間または全フレーム一括設定を調整します。</li>
-          <li data-i18n="helpHow3">画像サイズと配置を設定し、GIFまたはWebPを作成します。生成したファイルを確認して保存します。</li>
+          <li data-i18n="helpHow1">JPEG・PNG・静止WebPを選択するか、追加欄にドロップします。画像の貼り付けもできます。</li>
+          <li data-i18n="helpMobileAdd">スマホでさらに画像を追加するには「フレーム」に戻り、「画像を追加」を押すか、フレーム一覧にドロップまたは貼り付けます。</li>
+          <li data-i18n="helpHow2">順番と表示時間を調整します。再生1回分の長さを指定したり、0.5×／2×で速度を変えたりできます。「元に戻す」「やり直す」も使えます。</li>
+          <li data-i18n="helpHow3">サイズと配置を設定し、順方向・逆方向・往復から再生順を選びます。GIFまたはWebPを作成し、結果を確認して保存します。</li>
         </ol>
         <h3 data-i18n="helpFormatsTitle">対応形式</h3>
         <p data-i18n="helpFormatsBody">JPEG / JPG、PNG、静止WebPに対応します。Animated WebP、APNG、GIF、動画、HEIC等は現在対象外です。</p>
         <h3 data-i18n="helpLimitsTitle">上限</h3>
-        <p data-i18n="helpLimitsBody">最大200枚、1ファイル50 MiB、読み込み済み元ファイル合計500 MiB、1画像50メガピクセルです。表示時間は1フレーム20〜10,000 ms、10 ms刻みです。</p>
+        <p data-i18n="helpLimitsBody">最大200枚、1ファイル50 MiB、元ファイル合計500 MiB、1画像50メガピクセルです。出力サイズは幅・高さともに16〜4096 pxです。</p>
+        <p data-i18n="helpDuration">各カードの表示時間は20〜10,000 msの範囲で10 ms刻みに調整されます。空欄や数値として読めない入力は直前の値に戻ります。</p>
         <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
         <p data-i18n="helpPrivacyBody">選択した画像はブラウザ内だけで読み込みます。このアプリは画像を外部サーバーへ送信せず、Analyticsや外部APIも使用しません。</p>
 
@@ -904,11 +937,6 @@
       </div>
     </div>
   </dialog>
-
-  <div class="app-toast" id="appToast" role="status" aria-live="polite">
-    <span class="app-toast-message" id="appToastMessage"></span>
-    <button class="app-toast-action" id="appToastAction" type="button" hidden></button>
-  </div>
 
   <script id="app-config" type="application/json">__APP_CONFIG_JSON__</script>
   <script id="build-manifest" type="application/json">__BUILD_MANIFEST_JSON__</script>
@@ -1006,17 +1034,23 @@
           duplicated:'フレームを複製しました', deleted:'フレームを削除しました', reordered:'フレーム順を変更しました', sortedAsc:'ファイル名の昇順に並べ替えました', sortedDesc:'ファイル名の降順に並べ替えました', undone:'元に戻しました', redone:'やり直しました', duplicateLimit:'最大200枚までです',
           durationPresets:'表示時間のプリセット', speedSlower:'0.5× ゆっくり', speedFaster:'2× はやく', speedNote:'各フレームの時間を2倍／半分にします。', speedApplied:'全フレームの再生速度を変更しました',
           timingTitle:'全フレームの表示時間', timingBody:'各画像にも個別の時間を設定できます。', globalDurationLabel:'表示時間', applyAll:'適用', frameDuration:'表示時間', timingApplied:'全フレームの表示時間を変更しました', timingChanged:'表示時間を変更しました', frameToolsTitle:'編集・管理', timingModeLabel:'表示時間の指定方法', timingModeFrame:'1枚あたり', timingModeTotal:'1回分の長さ', timingExtrasLabel:'速度調整', timingTotalRange:'1回分の長さは{min}〜{max}秒にしてください。', timingTotalApplied:'1回分の長さを変更しました', timingTotalLabel:'1回分の長さ（秒）', gifDitherHelp:'色の境目を細かな点で目立ちにくくします。',
-          previewHeading:'アニメーションプレビュー', previewNote:'出力画像へFit / Fillした状態で、各フレームの表示時間どおりに確認します。', previewEmpty:'画像を追加すると、ここでアニメーションを確認できます。', previewFrameLabel:'フレーム', previewTimeLabel:'再生位置', previewRestart:'最初から', previewPrevious:'前のフレーム', previewPlay:'再生 / 一時停止', previewNext:'次のフレーム', previewHelp:'プレビューは元画像を縮小して表示します。書き出し結果の画質は、保存前に確認してください。', playbackSettingsTitle:'再生設定', playbackSettingsBody:'プレビュー・GIF・WebPで同じ再生順とループ設定を使います。', playbackOrderLabel:'再生順', playbackForward:'Forward', playbackReverse:'Reverse', playbackPingpong:'Ping-pong', playbackLoopLabel:'ループ', playbackLoopInfinite:'繰り返す', playbackLoopOnce:'1回だけ', playbackLoopCustom:'回数指定', playbackLoopCountLabel:'再生回数', playbackPassSummary:'1回分', framesUnit:'フレーム',
+          timingRestored:'直前の値に戻しました。20〜10,000 msの数値を入力してください。', timingAdjusted:'{value} msに調整しました（20〜10,000 ms、10 ms刻み）。', timingRequired:'20〜10,000 msの数値を入力してください。',
+          previewHeading:'アニメーションプレビュー', previewNote:'出力画像へFit / Fillした状態で、各フレームの表示時間どおりに確認します。', previewEmpty:'画像を追加すると、ここでアニメーションを確認できます。', previewFrameLabel:'フレーム', previewTimeLabel:'再生位置', previewRestart:'最初から', previewPrevious:'前のフレーム', previewPlay:'再生 / 一時停止', previewNext:'次のフレーム', previewHelp:'プレビューは元画像を縮小して表示します。書き出し結果の画質は、保存前に確認してください。', playbackSettingsTitle:'再生設定', playbackSettingsBody:'プレビュー・GIF・WebPで同じ再生順とループ設定を使います。', playbackOrderLabel:'再生順', playbackForward:'順方向', playbackReverse:'逆方向', playbackPingpong:'往復', playbackLoopLabel:'ループ', playbackLoopInfinite:'繰り返す', playbackLoopOnce:'1回だけ', playbackLoopCustom:'回数指定', playbackLoopCountLabel:'再生回数', playbackPassSummary:'1回分', framesUnit:'フレーム',
           outputSettingsTitle:'出力サイズ', outputSettingsBody:'1枚目の縦横比を基準にサイズをそろえます。カスタムでは幅・高さを個別指定できます。', canvasSizeLabel:'画像サイズ', canvasAuto:'自動（長辺最大720px）', canvas480:'長辺480px', canvas720:'長辺720px', canvas1080:'長辺1080px', canvasOriginal:'1枚目の元サイズ相当', canvasCustom:'カスタム', canvasWidthLabel:'画像の幅', canvasHeightLabel:'画像の高さ', placementLabel:'画像の配置', fit:'収める', fill:'切り抜く', backgroundLabel:'背景', backgroundTransparent:'透明', backgroundWhite:'白', backgroundBlack:'黒', backgroundCustom:'カスタム色', backgroundColorLabel:'背景色', previewCanvasLabel:'アニメーションのプレビュー', resolvedCanvas:'実際の出力サイズ',
           gifHeading:'Animated GIFを書き出す', gifHeadingNote:'設定したサイズと表示時間でGIFを作成します。', gifColorsLabel:'色数', gifLoopLabel:'ループ', gifLoopInfinite:'繰り返す', gifLoopOnce:'1回だけ', gifDitherLabel:'ディザリング', outputFilenameLabel:'出力ファイル名', gifLimitNote:'GIFは最大256色・1bit透明です。', createGif:'GIFを作成', cancelGif:'キャンセル', gifResultEmpty:'GIFを作成すると、ここで実際の生成ファイルを確認できます。', gifResultPreviewLabel:'生成したGIFのプレビュー', gifResultSizeLabel:'サイズ', gifResultFramesLabel:'フレーム', gifResultDurationLabel:'再生時間', gifResultBytesLabel:'ファイル容量', saveGif:'GIFを保存', gifPreparing:'フレーム {current} / {total} を準備しています…', gifEncoding:'フレーム {current} / {total} をGIFへ変換しています…', gifFinishing:'GIFを仕上げています…', gifDone:'GIFを作成しました', gifSaved:'GIFを保存しました', gifCancelled:'GIF作成をキャンセルしました', gifFailed:'GIFを作成できませんでした', gifFailedRecovery:'GIFを作成できませんでした。出力サイズやフレーム数を小さくするか、設定を変更してもう一度お試しください。', gifStale:'設定が変更されました。もう一度GIFを作成してください。', heavyJobTitle:'処理負荷の確認', heavyJobBody:'{format}を{frames}フレーム・{width}×{height}pxで作成します。端末のメモリを多く使用し、処理に時間がかかる可能性があります。続行しますか？', continueExport:'続行',
           webpHeading:'Animated WebPを書き出す', webpHeadingNote:'画質や圧縮方法を調整してWebPを作成します。', webpQualityLabel:'画質', webpEffortLabel:'圧縮の丁寧さ', webpLosslessLabel:'劣化なしで圧縮', webpLoopLabel:'ループ', webpLoopInfinite:'繰り返す', webpLoopOnce:'1回だけ', webpNote:'Animated WebPは動く画像です。対応ビューアやブラウザで再生をご確認ください。', webpQualityHelp:'通常は画質、劣化なしでは圧縮を調整します。', webpEffortHelp:'高いほど処理に時間をかけます。', webpLosslessHelp:'追加の画質劣化なし。容量は増える場合があります。', webpEffort0:'0 · 最速', webpEffort1:'1 · 高速', webpEffort2:'2 · 速め', webpEffort3:'3 · やや速い', webpEffort4:'4 · 標準', webpEffort5:'5 · 丁寧', webpEffort6:'6 · 最も丁寧', createWebp:'WebPを作成', cancelWebp:'キャンセル', webpResultEmpty:'WebPを作成すると、ここで実際の生成ファイルを確認できます。', webpResultPreviewLabel:'生成したAnimated WebPのプレビュー', saveWebp:'WebPを保存', webpPreparing:'フレーム {current} / {total} を準備しています…', webpEncoding:'フレーム {current} / {total} をWebPへ変換しています…', webpFinishing:'Animated WebPを仕上げています…', webpDone:'WebPを作成しました', webpSaved:'WebPを保存しました', webpCancelled:'WebP作成をキャンセルしました', webpFailed:'WebPを作成できませんでした', webpFailedRecovery:'WebPを作成できませんでした。出力サイズ・画質・圧縮の丁寧さなどを変更して、もう一度お試しください。', webpStale:'設定が変更されました。もう一度WebPを作成してください。',
           exportFormatLabel:'書き出す形式', exportGifOption:'GIF', exportWebpOption:'Animated WebP',
           buildInfo:'ビルド情報', appVersion:'アプリバージョン', builtAt:'生成日時', dependencies:'内包依存', footer:'画像はこの端末内で処理されます',
-          help:'使い方と注意事項', close:'閉じる', helpTitle:'使い方と注意事項', helpHowTitle:'基本操作', helpHow1:'JPEG・PNG・静止WebPを複数選択、画面へドロップ、またはクリップボードから画像を貼り付けます。', helpHow2:'画像の順番と表示時間を調整します。再生1回分の長さを指定したり、0.5×／2×で各フレームの速度を変えたりできます（10 ms刻み・20〜10,000 ms）。元に戻す／やり直すにも対応します。', helpHow3:'画像サイズと配置を設定し、GIFまたはWebPを作成します。生成したファイルを確認して保存します。',
-          helpFormatsTitle:'対応形式', helpFormatsBody:'JPEG / JPG、PNG、静止WebPに対応します。Animated WebP、APNG、GIF、動画、HEIC等は現在対象外です。', helpLimitsTitle:'上限', helpLimitsBody:'最大200枚、1ファイル50 MiB、元ファイル合計500 MiB、1画像50メガピクセルです。1枚の表示時間は20〜10,000 ms、出力サイズは幅・高さ16〜4096pxです。',
+          help:'使い方と注意事項', close:'閉じる', helpTitle:'使い方と注意事項', helpHowTitle:'基本操作',
+          helpHow1:'JPEG・PNG・静止WebPを選択するか、追加欄にドロップします。画像の貼り付けもできます。',
+          helpMobileAdd:'スマホでさらに画像を追加するには「フレーム」に戻り、「画像を追加」を押すか、フレーム一覧にドロップまたは貼り付けます。',
+          helpHow2:'順番と表示時間を調整します。再生1回分の長さを指定したり、0.5×／2×で速度を変えたりできます。「元に戻す」「やり直す」も使えます。',
+          helpHow3:'サイズと配置を設定し、順方向・逆方向・往復から再生順を選びます。GIFまたはWebPを作成し、結果を確認して保存します。',
+          helpFormatsTitle:'対応形式', helpFormatsBody:'JPEG / JPG、PNG、静止WebPに対応します。Animated WebP、APNG、GIF、動画、HEIC等は現在対象外です。', helpLimitsTitle:'上限', helpLimitsBody:'最大200枚、1ファイル50 MiB、元ファイル合計500 MiB、1画像50メガピクセルです。出力サイズは幅・高さともに16〜4096 pxです。',
+          helpDuration:'各カードの表示時間は20〜10,000 msの範囲で10 ms刻みに調整されます。空欄や数値として読めない入力は直前の値に戻ります。',
           helpPrivacyTitle:'プライバシー', helpPrivacyBody:'選択した画像はブラウザ内だけで読み込みます。このアプリは画像を外部サーバーへ送信せず、Analyticsや外部APIも使用しません。',  helpStorageTitle:'データ保持', helpStorageBody:'画像自体はブラウザストレージへ自動保存しません。ページを閉じると作業画像は破棄されます。',
           confirmTitle:'確認', cancel:'キャンセル', clearConfirmTitle:'すべての画像を消去しますか？', clearConfirmBody:'追加した画像とサムネイルをこのページから消去します。元ファイルは変更されません。', clearConfirmAction:'すべて消去',
-          importing:'画像を読み込んでいます…', importAdded:'{count}枚追加しました', importPartial:'{added}枚追加 · {failed}枚を読み込めませんでした', importFailed:'画像を追加できませんでした', cleared:'画像を消去しました',
+          importing:'画像を読み込んでいます…', importAddedOne:'1枚追加しました', importAdded:'{count}枚追加しました', importPartial:'{added}枚追加 · {failed}枚を読み込めませんでした', importFailed:'画像を追加できませんでした', cleared:'画像を消去しました',
           reportTitle:'読み込めなかった画像があります', reasonType:'対応していない形式です', reasonAnimated:'Animated WebPは入力できません', reasonAnimatedPng:'APNG（アニメーションPNG）は入力できません', reasonFileSize:'1ファイル50 MiBを超えています', reasonTotalSize:'元ファイル合計500 MiBを超えます', reasonFrameLimit:'最大200枚を超えます', reasonPixels:'画像が50メガピクセルを超えています', reasonDecode:'画像を読み込めませんでした', reasonEmpty:'空のファイルです',
           frameAlt:'フレーム {number}: {name}', megapixels:'{value} MP'
         },
@@ -1036,11 +1070,17 @@
           webpHeading:'Export Animated WebP', webpHeadingNote:'Create a WebP animation with adjustable quality and compression.', webpQualityLabel:'Quality', webpEffortLabel:'Compression effort', webpLosslessLabel:'Lossless compression', webpLoopLabel:'Loop', webpLoopInfinite:'Repeat', webpLoopOnce:'Play once', webpNote:'Animated WebP is an animated image. Check playback in a compatible viewer or browser.', webpQualityHelp:'Adjusts image quality normally, or compression in lossless mode.', webpEffortHelp:'Higher settings take more time to encode.', webpLosslessHelp:'No added quality loss; files may be larger.', webpEffort0:'0 · Fastest', webpEffort1:'1 · Very fast', webpEffort2:'2 · Fast', webpEffort3:'3 · Moderate', webpEffort4:'4 · Balanced', webpEffort5:'5 · Thorough', webpEffort6:'6 · Most thorough', createWebp:'Create WebP', cancelWebp:'Cancel', webpResultEmpty:'Create a WebP to review the actual generated file here.', webpResultPreviewLabel:'Generated Animated WebP preview', saveWebp:'Save WebP', webpPreparing:'Preparing frame {current} / {total}…', webpEncoding:'Encoding frame {current} / {total}…', webpFinishing:'Finishing Animated WebP…', webpDone:'WebP created', webpSaved:'WebP saved', webpCancelled:'WebP creation cancelled', webpFailed:'Could not create WebP', webpFailedRecovery:'Could not create the WebP. Adjust output size, quality, compression effort or lossless compression, then try again.', webpStale:'Settings changed. Create the WebP again.',
           exportFormatLabel:'Export format', exportGifOption:'GIF', exportWebpOption:'Animated WebP',
           buildInfo:'Build information', appVersion:'App version', builtAt:'Built at', dependencies:'Embedded dependencies', footer:'Images are processed on this device',
-          help:'How to use & notes', close:'Close', helpTitle:'How to use & notes', helpHowTitle:'Basic workflow', helpHow1:'Choose multiple JPEG, PNG, or still WebP images, drop them onto the page, or paste an image from the clipboard.', helpHow2:'Arrange frames and adjust timings. Set the length of one playback pass or scale each duration with 0.5× / 2× (10 ms steps, 20–10,000 ms). Undo/Redo restores previous values.', helpHow3:'Choose the image size and placement, create a GIF or WebP, then review the generated file before saving.',
-          helpFormatsTitle:'Supported formats', helpFormatsBody:'JPEG / JPG, PNG, and still WebP are supported. Animated WebP, APNG, GIF, video, HEIC, and other formats are not supported yet.', helpLimitsTitle:'Limits', helpLimitsBody:'Up to 200 images, 50 MiB per file, 500 MiB total, 50 megapixels per image, 20–10,000 ms per frame, and output dimensions of 16–4096 px.',
+          timingRestored:'Restored the previous value. Enter a number from 20 to 10,000 ms.', timingAdjusted:'Adjusted to {value} ms (20–10,000 ms in 10 ms steps).', timingRequired:'Enter a number from 20 to 10,000 ms.',
+          help:'How to use & notes', close:'Close', helpTitle:'How to use & notes', helpHowTitle:'Basic workflow',
+          helpHow1:'Choose JPEG, PNG, or still WebP images, drop them in the Add images area, or paste an image from the clipboard.',
+          helpMobileAdd:'On phones, return to Frames to add more images. Tap Add images, drop files onto the frame list, or paste an image.',
+          helpHow2:'Arrange frames and adjust timings. Set the length of one playback pass or scale each duration with 0.5× / 2×. Use Undo and Redo to revisit changes.',
+          helpHow3:'Choose the size, placement, and playback order (Forward, Reverse, or Ping-pong). Create a GIF or WebP and review the result before saving.',
+          helpFormatsTitle:'Supported formats', helpFormatsBody:'JPEG / JPG, PNG, and still WebP are supported. Animated WebP, APNG, GIF, video, HEIC, and other formats are not supported yet.', helpLimitsTitle:'Limits', helpLimitsBody:'Up to 200 images, 50 MiB per file, 500 MiB total, 50 megapixels per image, and output dimensions of 16–4096 px.',
+          helpDuration:'Each card rounds its duration to 10 ms steps within 20–10,000 ms. An empty or invalid entry restores the previous value.',
           helpPrivacyTitle:'Privacy', helpPrivacyBody:'Selected images are read only in your browser. This app does not upload images or use analytics or external APIs.',  helpStorageTitle:'Data retention', helpStorageBody:'Images are not automatically stored in browser storage. Closing the page discards the working images.',
           confirmTitle:'Confirm', cancel:'Cancel', clearConfirmTitle:'Clear all images?', clearConfirmBody:'This removes the imported images and thumbnails from this page. Your original files are not changed.', clearConfirmAction:'Clear all',
-          importing:'Loading images…', importAdded:'Added {count} images', importPartial:'Added {added} · could not load {failed}', importFailed:'Could not add images', cleared:'Images cleared',
+          importing:'Loading images…', importAddedOne:'Added 1 image', importAdded:'Added {count} images', importPartial:'Added {added} · could not load {failed}', importFailed:'Could not add images', cleared:'Images cleared',
           reportTitle:'Some images could not be loaded', reasonType:'Unsupported file type', reasonAnimated:'Animated WebP is not supported', reasonAnimatedPng:'APNG (animated PNG) is not supported', reasonFileSize:'File exceeds 50 MiB', reasonTotalSize:'Source files would exceed 500 MiB total', reasonFrameLimit:'Maximum of 200 images reached', reasonPixels:'Image exceeds 50 megapixels', reasonDecode:'Could not decode image', reasonEmpty:'File is empty',
           frameAlt:'Frame {number}: {name}', megapixels:'{value} MP'
         }
@@ -1120,10 +1160,13 @@
 
       const $ = selector => document.querySelector(selector);
       const fileInput = $('#fileInput');
+      const fileFallbackButton = $('#fileFallbackButton');
+      const fileFallbackInput = $('#fileFallbackInput');
       const dropZone = $('#dropZone');
+      const framesPage = $('#mobilePageFrames');
       const mobileWorkflowNav = $('#mobileWorkflowNav');
       const mobileMedia = window.matchMedia('(max-width:640px)');
-       const frameGrid = $('#frameGrid');
+      const frameGrid = $('#frameGrid');
       const importReport = $('#importReport');
       const sortSelect = $('#sortSelect');
       const globalDurationInput = $('#globalDurationInput');
@@ -1212,6 +1255,7 @@
         return playbackSequence().reduce((sum, frame) => sum + (frame.duration || DEFAULT_FRAME_DURATION), 0);
       }
       function normalizeDuration(value, fallback = DEFAULT_FRAME_DURATION) {
+        if (value == null || String(value).trim() === '') return fallback;
         const numeric = Number(value);
         if (!Number.isFinite(numeric)) return fallback;
         const clamped = Math.min(MAX_FRAME_DURATION, Math.max(MIN_FRAME_DURATION, numeric));
@@ -2877,7 +2921,7 @@
           if (added.length) recordHistory(before, state.frames, 'import');
           render();
           if (added.length && failures.length) AppToast.show({ message: t('importPartial', { added: added.length, failed: failures.length }), tone: 'warning' });
-          else if (added.length) AppToast.show({ message: t('importAdded', { count: added.length }), tone: 'success' });
+          else if (added.length) AppToast.show({ message: t(added.length === 1 ? 'importAddedOne' : 'importAdded', { count: added.length }), tone: 'success' });
           else AppToast.show({ message: t('importFailed'), tone: 'warning' });
         } else {
           for (const frame of added) releaseFrame(frame);
@@ -2986,12 +3030,17 @@
           durationInput.value = String(frame.duration || DEFAULT_FRAME_DURATION);
           durationInput.dataset.frameId = frame.id;
           durationInput.setAttribute('aria-label', `${t('frameDuration')} ${index + 1}`);
+          const durationNote = document.createElement('p');
+          durationNote.className = 'frame-duration-note';
+          durationNote.id = `duration-note-${frame.id}`;
+          durationNote.setAttribute('role', 'status');
+          durationInput.setAttribute('aria-describedby', durationNote.id);
           const durationUnit = document.createElement('span');
           durationUnit.className = 'duration-unit';
           durationUnit.textContent = 'ms';
           durationControl.append(durationInput, durationUnit);
           durationRow.append(durationLabel, durationControl);
-          info.append(name, meta, durationRow);
+          info.append(name, meta, durationRow, durationNote);
 
           const actions = document.createElement('div');
           actions.className = 'frame-actions';
@@ -3302,28 +3351,41 @@
       }
       function applyGlobalTiming() {
         if (timingMode.value === 'total') applyTotalDuration(globalDurationInput.value);
-        else { setTimingError(); applyDurationToAll(globalDurationInput.value); }
+        else applyDurationToAll(globalDurationInput.value);
       }
 
-      function setFrameDuration(frameId, rawValue) {
+      function setFrameDuration(input) {
         if (isBusy()) return;
-        const frame = state.framePool.get(frameId);
+        const frame = state.framePool.get(input.dataset.frameId);
         if (!frame) return;
+        const note = input.closest('.frame-info').querySelector('.frame-duration-note');
+        const duration = normalizeDuration(input.value, null);
+        if (duration === null) {
+          input.value = String(frame.duration);
+          note.textContent = t('timingRestored');
+          AppToast.dismiss();
+          return;
+        }
+        note.textContent = duration === input.valueAsNumber ? '' : t('timingAdjusted', { value: duration });
+        input.value = String(duration);
+        if (duration === frame.duration) return;
+
         const wasPlaying = state.preview.playing;
         const before = timingSnapshot();
-        frame.duration = normalizeDuration(rawValue, frame.duration || DEFAULT_FRAME_DURATION);
-        const after = timingSnapshot();
-        if (recordTimingHistory(before, after, 'frame-duration')) {
-          refreshTimingUi();
-          showUndoToast(t('timingChanged'), 'success');
-        } else {
-          refreshTimingUi();
-        }
+        frame.duration = duration;
+        recordTimingHistory(before, timingSnapshot(), 'frame-duration');
+        refreshTimingUi();
+        showUndoToast(t('timingChanged'), 'success');
         if (wasPlaying) playPreview();
       }
       function applyDurationToAll(rawValue) {
         if (!state.frames.length || isBusy()) return;
-        const duration = normalizeDuration(rawValue);
+        const duration = normalizeDuration(rawValue, null);
+        if (duration === null) {
+          setTimingError(t('timingRequired'));
+          return;
+        }
+        setTimingError(duration === Number(rawValue) ? '' : t('timingAdjusted', { value: duration }));
         globalDurationInput.value = String(duration);
         const wasPlaying = state.preview.playing;
         const before = timingSnapshot();
@@ -3360,6 +3422,9 @@
         $('.page-intro').hidden = !showEntry;
         $('#addImagesPanel').hidden = !showEntry;
         $('#quickAddButton').hidden = !isMobile || !hasFrames || state.ui.mobilePage !== 'frames';
+        // Keep the single failure report with the visible import controls.
+        if (showEntry && framesPage.contains(importReport)) dropZone.after(importReport);
+        if (!showEntry && !framesPage.contains(importReport)) framesPage.querySelector('.panel-body').prepend(importReport);
 
         const pages = Array.from(document.querySelectorAll('[data-mobile-page]'));
         for (const page of pages) {
@@ -3430,6 +3495,16 @@
         applyExportFormat();
       }
 
+      function updateImportControls(busy) {
+        $('#chooseButton').disabled = busy;
+        fileInput.disabled = busy;
+        fileFallbackButton.disabled = busy;
+        fileFallbackInput.disabled = busy;
+        $('#addMoreButton').disabled = busy || state.frames.length >= LIMITS.frames;
+        $('#quickAddButton').disabled = busy || state.frames.length >= LIMITS.frames;
+        dropZone.setAttribute('aria-busy', String(busy));
+      }
+
       function render() {
         syncGlobalTimingInput();
         $('#frameCount').textContent = new Intl.NumberFormat(language).format(state.frames.length);
@@ -3443,10 +3518,7 @@
         frameGrid.hidden = state.frames.length === 0;
         dropZone.classList.toggle('is-compact', state.frames.length > 0);
         const busy = isBusy();
-        $('#chooseButton').disabled = busy;
-        fileInput.disabled = busy;
-        $('#addMoreButton').disabled = busy || state.frames.length >= LIMITS.frames;
-        $('#quickAddButton').disabled = busy || state.frames.length >= LIMITS.frames;
+        updateImportControls(busy);
         $('#clearAllButton').disabled = busy || state.frames.length === 0;
         $('#applyDurationButton').disabled = busy || state.frames.length === 0;
         globalDurationInput.disabled = busy;
@@ -3487,10 +3559,7 @@
       }
       function updateBusy(busy) {
         const blocked = busy || state.gif.busy || state.webp.busy;
-        $('#chooseButton').disabled = blocked;
-        fileInput.disabled = blocked;
-        $('#addMoreButton').disabled = blocked || state.frames.length >= LIMITS.frames;
-        $('#quickAddButton').disabled = blocked || state.frames.length >= LIMITS.frames;
+        updateImportControls(blocked);
         $('#clearAllButton').disabled = blocked || state.frames.length === 0;
         sortSelect.disabled = blocked || state.frames.length < 2;
         $('#applyDurationButton').disabled = blocked || state.frames.length === 0;
@@ -3523,7 +3592,6 @@
         webpLossless.disabled = state.webp.busy;
         webpOutputFilename.disabled = state.webp.busy;
 
-        dropZone.setAttribute('aria-busy', String(blocked));
         if (busy) pausePreview({ resetElapsed: true });
         updateHistoryButtons();
         updateFrameCardPositions();
@@ -3630,7 +3698,15 @@
       const AppToast = (() => {
         const root = $('#appToast'), message = $('#appToastMessage'), action = $('#appToastAction');
         let timer = 0, actionHandler = null;
-        function dismiss() { clearTimeout(timer); timer = 0; root.classList.remove('show'); actionHandler = null; }
+        function dismiss() {
+          clearTimeout(timer);
+          timer = 0;
+          root.classList.remove('show');
+          actionHandler = null;
+          action.hidden = true;
+          action.textContent = '';
+          message.textContent = '';
+        }
         function show({ message: text = '', actionLabel = '', onAction = null, duration = 3200, tone = 'default' } = {}) {
           clearTimeout(timer); message.textContent = String(text); root.dataset.tone = tone;
           actionHandler = typeof onAction === 'function' ? onAction : null;
@@ -3672,6 +3748,8 @@
       window.AppConfirm = AppConfirm;
 
       function applyLanguage() {
+        AppToast.dismiss();
+        setTimingError();
         document.documentElement.lang = language;
         document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
         document.querySelectorAll('[data-i18n-aria-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel)));
@@ -3682,6 +3760,7 @@
         $('#languageButton').setAttribute('title', languageDestination);
         document.title = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
         $('#brandName').textContent = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
+        if (state.importBusy) AppToast.show({ message: t('importing'), duration: 0 });
         syncGlobalTimingInput();
         render();
       }
@@ -3732,17 +3811,41 @@
       $('#chooseButton').addEventListener('click', () => fileInput.click());
       $('#addMoreButton').addEventListener('click', () => fileInput.click());
       $('#quickAddButton').addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', () => importFiles(fileInput.files));const fileFallbackButton=document.getElementById('fileFallbackButton'),fileFallbackInput=document.getElementById('fileFallbackInput');fileFallbackButton.addEventListener('click',()=>fileFallbackInput.click());fileFallbackInput.addEventListener('change',()=>{importFiles(fileFallbackInput.files);fileFallbackInput.value='';});
-      for (const eventName of ['dragenter','dragover']) {
-        dropZone.addEventListener(eventName, event => { event.preventDefault(); if (!isBusy()) dropZone.classList.add('is-dragging'); });
+      fileInput.addEventListener('change', () => importFiles(fileInput.files));
+      fileFallbackButton.addEventListener('click', () => fileFallbackInput.click());
+      fileFallbackInput.addEventListener('change', () => {
+        importFiles(fileFallbackInput.files);
+        fileFallbackInput.value = '';
+      });
+
+      function canAddImages() {
+        return !isBusy() && !framesPage.hidden && !document.querySelector('dialog[open]');
       }
-      for (const eventName of ['dragleave','drop']) {
-        dropZone.addEventListener(eventName, event => { event.preventDefault(); dropZone.classList.remove('is-dragging'); });
+      function handleFileDrag(event) {
+        if (!event.dataTransfer?.types.includes('Files')) return;
+        // Prevent a file dropped outside the active area from replacing the app.
+        event.preventDefault();
+        const target = mobileMedia.matches && state.frames.length ? framesPage : dropZone;
+        const allowed = canAddImages() && target.contains(event.target);
+        if (event.type === 'drop') {
+          target.classList.remove('is-dragging');
+          if (allowed) importFiles(event.dataTransfer.files);
+          return;
+        }
+        event.dataTransfer.dropEffect = allowed ? 'copy' : 'none';
+        target.classList.toggle('is-dragging', allowed);
       }
-      dropZone.addEventListener('drop', event => { if (!isBusy()) importFiles(event.dataTransfer?.files); });
+      for (const eventName of ['dragenter', 'dragover', 'drop']) {
+        document.addEventListener(eventName, handleFileDrag);
+      }
+      for (const target of [dropZone, framesPage]) {
+        target.addEventListener('dragleave', event => {
+          if (!target.contains(event.relatedTarget)) target.classList.remove('is-dragging');
+        });
+      }
 
       document.addEventListener('paste', event => {
-        if (isBusy()) return;
+        if (!canAddImages()) return;
         const target = event.target;
         if (target instanceof HTMLElement && target.matches('input, textarea, select, [contenteditable="true"]')) return;
         const files = clipboardImageFiles(event.clipboardData);
@@ -3771,20 +3874,15 @@
       });
       globalDurationInput.addEventListener('input', () => setTimingError());
       $('#applyDurationButton').addEventListener('click', applyGlobalTiming);
-      globalDurationInput.addEventListener('change', () => {
-        if (timingMode.value === 'frame') {
-          globalDurationInput.value = String(normalizeDuration(globalDurationInput.value));
+
+      frameGrid.addEventListener('input', event => {
+        if (event.target.matches('.frame-duration-input')) {
+          event.target.closest('.frame-info').querySelector('.frame-duration-note').textContent = '';
         }
       });
-
       frameGrid.addEventListener('change', event => {
         const input = event.target.closest('.frame-duration-input');
-        if (!input) return;
-        const frame = state.framePool.get(input.dataset.frameId);
-        if (!frame) return;
-        const normalized = normalizeDuration(input.value, frame.duration || DEFAULT_FRAME_DURATION);
-        input.value = String(normalized);
-        setFrameDuration(input.dataset.frameId, normalized);
+        if (input) setFrameDuration(input);
       });
 
       $('#previewPlayButton').addEventListener('click', togglePreview);

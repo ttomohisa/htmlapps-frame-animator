@@ -6,6 +6,19 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 
+async function assertTapTargets(page, selector, count, label) {
+  const targets = await page.locator(selector).evaluateAll(elements => elements.map(element => {
+    const {width, height, left, right} = element.getBoundingClientRect();
+    return {name: element.id || element.dataset.action, width, height, left, right};
+  }));
+  assert.equal(targets.length, count, label + ': ' + selector);
+  for (const target of targets) {
+    assert.ok(target.width >= 44 && target.height >= 44 && target.left >= 0 && target.right <= page.viewportSize().width,
+      label + ': tap target ' + JSON.stringify(target));
+  }
+  return targets;
+}
+
 async function sampleImage(page, color) {
   const base64 = await page.evaluate(value => {
     const canvas = document.createElement('canvas');
@@ -42,6 +55,9 @@ async function runCase(browser, language, width, height) {
     assert.equal(await page.locator('#addImagesPanel').isVisible(), true, label + ': entry picker visible before images');
     assert.equal(await page.locator('.page-intro').isVisible(), true, label + ': intro visible before images');
     assert.equal(await page.locator('.local-badge').isVisible(), false, label + ': local processing badge hidden on phones');
+    await page.locator('#helpButton').click();
+    await assertTapTargets(page, '#closeHelpButton', 1, label);
+    await page.locator('#closeHelpButton').click();
 
     const first = await sampleImage(page, '#16624f');
     await page.locator('#fileInput').setInputFiles([
@@ -65,6 +81,10 @@ async function runCase(browser, language, width, height) {
     assert.equal(await page.locator('#addImagesPanel').isVisible(), false, label + ': first import hides large add panel');
     assert.equal(await page.locator('.page-intro').isVisible(), false, label + ': first import hides intro');
     assert.equal(await page.locator('#quickAddButton').isVisible(), true, label + ': re-add button inside Frames');
+    await assertTapTargets(page, '#quickAddButton', 1, label);
+    const actions = await assertTapTargets(page, '.frame-action', 5, label);
+    assert.ok(actions.find(item => item.name === 'delete').left > actions.find(item => item.name === 'duplicate').right,
+      label + ': separate Duplicate and Delete');
     assert.ok((await page.evaluate(() => scrollY)) <= 2, label + ': first import starts at document top');
     assert.equal(await page.locator('#frameTools').evaluate(el => el.open), false);
     if (width === 390) {
@@ -106,7 +126,11 @@ async function runCase(browser, language, width, height) {
     await page.locator('#applyDurationButton').click();
     assert.equal(await page.locator('.frame-duration-input').first().inputValue(), '2400');
     assert.equal((await page.locator('#totalDuration').textContent()).trim(), '2.4 s');
-    await page.locator('#undoButton').count();
+    await assertTapTargets(page, '#appToastAction', 1, label);
+    const toast = await page.locator('#appToast').boundingBox();
+    const languageButton = await page.locator('#languageButton').boundingBox();
+    assert.ok(toast.y >= 0 && toast.y + toast.height <= header.height && toast.x + toast.width <= languageButton.x,
+      label + ': Undo stays in the header and clear of language, Help and frame controls');
 
     await page.locator('#frameTools > summary').click();
     assert.equal(await page.locator('#addMoreButton').isVisible(), true, label + ': add more remains in Frame tools');
@@ -202,6 +226,10 @@ async function runCase(browser, language, width, height) {
       assert.equal(await page.locator('#quickAddButton').isVisible(), true, label + ': quick add remains accessible');
       await page.evaluate(() => scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}));
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const portrait = page.locator('.frame-card:last-child .thumb-wrap');
+      await portrait.locator('img').evaluate(image => image.decode());
+      const thumbnail = await portrait.boundingBox();
+      assert.ok(Math.abs(thumbnail.width - thumbnail.height) < 1, label + ': portrait stays inside the square phone thumbnail');
       const dockCheck = await page.evaluate(() => {
         const last = document.querySelector('#frameGrid .frame-card:last-child').getBoundingClientRect();
         const bottomBar = document.querySelector('#mobileWorkflowNav').getBoundingClientRect();
@@ -332,6 +360,7 @@ async function runFirstBatchCase(browser, language, width, height) {
     await page.locator('#frameTools > summary').click();
     await page.locator('#clearAllButton').click();
     await page.locator('#appConfirmDialog').waitFor({ state: 'visible' });
+    await assertTapTargets(page, '#appConfirmClose', 1, label);
     await page.locator('#appConfirmOk').click();
     await page.waitForFunction(() => document.querySelector('#frameCount').textContent === '0');
     assert.equal(await page.locator('.page-intro').isVisible(), true, label + ': reset restores intro');

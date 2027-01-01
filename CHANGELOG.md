@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Show Japanese playback order labels. Keep notifications in the header and dismiss them on language changes without losing Undo history.
+- Restore the previous frame duration after an empty or invalid entry. Explain rounding and limits beside the field, and prevent a blank bulk duration from changing every frame.
+- Accept additional file drops on the phone Frames page and show rejected files there. Keep image imports out of Preview and Export on phones.
+- Keep the local-processing badge visible at 641–820 px. Give phone dialog close buttons, Add images and frame actions at least 44 × 44 px and separate Duplicate from Delete.
+- Filter both image pickers to JPEG, PNG and WebP and disable both during import and encoding.
+
 ## [1.0.8] - 2026-12-27
 
 - Heading levels now follow the structure of the workspace for easier navigation.
@@ -7,9 +17,6 @@
 ## [1.0.7] - 2026-12-26
 
 - Frame selection now uses the visible picker for keyboard input. Tab skips invisible controls. Enter or Space opens the picker once.
-
-## Unreleased
-
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
 - Add a version-only copy action with a manual fallback when clipboard access is denied.
 

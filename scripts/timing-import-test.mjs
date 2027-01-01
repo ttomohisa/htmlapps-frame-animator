@@ -49,6 +49,17 @@ function renamedAnimatedWebp() {
 }
 function staticPng() { return new File([pngSignature, chunk('IHDR', Buffer.alloc(13)), chunk('IDAT'), chunk('IEND')], 'still.png', { type: 'image/png' }); }
 
+test('empty and invalid durations use the fallback while numbers clamp and round', () => {
+  const c = harness();
+  for (const value of ['', '  ', 'invalid', null, undefined, NaN, Infinity]) {
+    assert.equal(c.normalizeDuration(value, 200), 200);
+    assert.equal(c.normalizeDuration(value, null), null);
+  }
+  for (const [value, expected] of [[0, 20], ['5', 20], ['204', 200], ['205', 210], ['99999', 10000]]) {
+    assert.equal(c.normalizeDuration(value, 500), expected);
+  }
+});
+
 test('animated inputs are rejected without losing the valid batch member', async () => {
   const c = harness();
   await c.importFiles([apng(), renamedAnimatedWebp(), staticPng()]);

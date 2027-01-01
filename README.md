@@ -61,21 +61,28 @@ GitHub Pages is enabled for this repository and the deployment workflow is confi
 - **Set each frame's duration** — Set a common per-frame duration or target length for one playback pass, while retaining individual 20–10,000 ms timings. Use **0.5× Slower / 2× Faster** to scale mixed timings together. Undo/redo also covers sequence and timing changes.
 - **Preview the actual sequence** — Play, pause, step through frames, and choose Forward, Reverse, or Ping-pong (without duplicate endpoints). Set infinite, once-only, or custom repeat counts.
 - **Fit mixed image sizes** — Use preset or custom output dimensions, Fit/Fill placement, and transparent, white, black, or custom backgrounds.
-- **Choose GIF or Animated WebP** — GIF supports 64/128/256 colors and optional dithering; WebP supports quality, lossless mode, and encoding effort. Encoding runs locally with progress and cancellation.
+- **Choose GIF or Animated WebP** — GIF supports 64/128/256 colors and optional dithering. For WebP, adjust quality with the slider or number field. In lossless mode the same value controls compression. Higher effort takes more time. Both encoders show progress and support cancellation.
 - **Inspect before saving** — Preview the generated GIF/WebP file, see its dimensions, frame count, duration and file size, then save it with an editable filename.
-- **Mobile-friendly and local** — After the first import on phones, hide the large entry panel and position Frames at the top; use the compact Add button in Frames for more images, then restore the entry panel on Clear all. keep secondary frame controls collapsible (the preset buttons are hidden on mobile, while speed controls remain available), and place playback directly under the preview. After exporting GIF/WebP, phones show Save directly beside Create; desktop retains Save in the result card. For WebP, use a slider or editable number to set quality; higher compression effort takes more time; the same value controls compression effort in lossless mode. The quality label and hint do not change when toggling lossless. Live preview uses source images resized for higher clarity, and scrolling keeps the last frame and export controls clear of the bottom navigation. Frames / Preview / Export tabs, Japanese/English UI, and no file upload.
+- **Work on a phone** — Switch between Frames, Preview and Export in the bottom bar. Open editing and timing controls as needed. Playback controls sit below the preview, and Save appears beside Create when the file is ready.
+- **Work locally in English or Japanese** — Images stay on your device. Changing languages closes the current notification and keeps your edit history.
 
 ## Usage
 
-1. Choose multiple JPEG, PNG, or still WebP images, drop them onto the app, or paste an image.
+1. Choose multiple JPEG, PNG, or still WebP images, drop files in the **Add images** area, or paste an image.
 2. Change the order using the card drag handle or previous/next buttons. Duplicate or remove frames as needed.
-3. Set a common per-frame duration, enter a one-pass length (preserving relative frame timings where possible), or edit each card's duration. **0.5× Slower** doubles each duration; **2× Faster** halves it. Values round to 10 ms and stay within 20–10,000 ms. `Undo` restores exact previous timings, even when rounding or a limit was applied.
+3. Set a common duration, enter a one-pass length that preserves relative timings where possible, or edit individual cards. **0.5× Slower** doubles each duration and **2× Faster** halves it. **Undo** restores the exact previous timings.
 4. Select the output size, Fit/Fill behavior, and background.
 5. Play the preview and choose Forward, Reverse, or Ping-pong and the repeat count.
 6. Select **GIF** or **Animated WebP**, adjust format-specific settings, and create the result.
 7. Check the *generated file* in the results area, edit the suggested filename, and save it.
 
-On smartphones, use the **Frames / Preview / Export** controls in the fixed bottom bar to switch stages. The drag handle is separate from ordinary page scrolling.
+Each card keeps its previous duration if you leave the field empty or enter an invalid number. A note beside the field explains any adjustment to the 20–10,000 ms range or 10 ms steps. A blank bulk duration leaves all frames unchanged.
+
+### Adding more images on phones
+
+After the first import, the large picker closes. Return to **Frames** to tap **Add images**, drop files onto the frame list, or paste an image. Any files that failed to load are listed there. **Clear all** restores the original picker. Use the drag handle to reorder cards and swipe elsewhere to scroll.
+
+Open **All frame durations** to set a common duration or a one-pass length. The **Speed** section offers 0.5× and 2× on phones. The preset buttons are available on desktop.
 
 ### Playback and file format notes
 
